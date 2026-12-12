@@ -1,0 +1,2 @@
+Notre projet utilise un schéma en étoile composé de trois dimensions et d'une table de faits centrale appelée FaitVente. DimDate permet l'analyse temporelle, DimProduit permet l'analyse par produit et catégorie, tandis que DimClient permet l'analyse par client et localisation.
+Chaque ligne de FaitVente représente un produit vendu dans une commande. Les dimensions sont reliées à FaitVente grâce aux clés étrangères. Nous avons également créé RejetsVente pour conserver les données incorrectes et VenteMois pour calculer les ventes mensuelles.

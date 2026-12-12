@@ -1,0 +1,434 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/13/2026 11:49:18 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="BRABRA"
+  DTS:CreatorName="BRABRA\brahi"
+  DTS:DTSID="{564EA44B-3081-4F89-BE74-C8F6690B2BD4}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="4105"
+  DTS:ObjectName="DimProduit"
+  DTS:PackageType="5"
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{CE71A5A5-941E-4603-B5FB-711D0C388500}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Charger DimProduit"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{A961EAAC-1298-42D1-BB78-9D62B0DE99D4}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Charger DimProduit"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Charger DimProduit\Charger DimProduit"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Charger DimProduit"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimProduit]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Charger DimProduit\Charger DimProduit.Connections[OleDbConnection]"
+                  connectionManagerID="{9265C7F9-74E9-42D2-A943-61B1B9572E55}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_EntrepotNorthwind]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Charger DimProduit\Charger DimProduit.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Charger DimProduit\Charger DimProduit.Inputs[OLE DB Destination Input].Columns[ProductIDSource]"
+                      cachedDataType="i4"
+                      cachedName="ProductIDSource"
+                      externalMetadataColumnId="Package\Charger DimProduit\Charger DimProduit.Inputs[OLE DB Destination Input].ExternalColumns[ProductIDSource]"
+                      lineageId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Output].Columns[ProductIDSource]" />
+                    <inputColumn
+                      refId="Package\Charger DimProduit\Charger DimProduit.Inputs[OLE DB Destination Input].Columns[NomProduit]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="NomProduit"
+                      externalMetadataColumnId="Package\Charger DimProduit\Charger DimProduit.Inputs[OLE DB Destination Input].ExternalColumns[NomProduit]"
+                      lineageId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Output].Columns[NomProduit]" />
+                    <inputColumn
+                      refId="Package\Charger DimProduit\Charger DimProduit.Inputs[OLE DB Destination Input].Columns[Categorie]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="Categorie"
+                      externalMetadataColumnId="Package\Charger DimProduit\Charger DimProduit.Inputs[OLE DB Destination Input].ExternalColumns[Categorie]"
+                      lineageId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Output].Columns[Categorie]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Charger DimProduit\Charger DimProduit.Inputs[OLE DB Destination Input].ExternalColumns[ProduitKey]"
+                      dataType="i4"
+                      name="ProduitKey" />
+                    <externalMetadataColumn
+                      refId="Package\Charger DimProduit\Charger DimProduit.Inputs[OLE DB Destination Input].ExternalColumns[ProductIDSource]"
+                      dataType="i4"
+                      name="ProductIDSource" />
+                    <externalMetadataColumn
+                      refId="Package\Charger DimProduit\Charger DimProduit.Inputs[OLE DB Destination Input].ExternalColumns[NomProduit]"
+                      dataType="wstr"
+                      length="100"
+                      name="NomProduit" />
+                    <externalMetadataColumn
+                      refId="Package\Charger DimProduit\Charger DimProduit.Inputs[OLE DB Destination Input].ExternalColumns[Categorie]"
+                      dataType="wstr"
+                      length="100"
+                      name="Categorie" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Charger DimProduit\Charger DimProduit.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Charger DimProduit\Charger DimProduit.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Charger DimProduit\Charger DimProduit.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Charger DimProduit\Charger DimProduit.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Charger DimProduit\Charger DimProduit.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Charger DimProduit\Charger DimProduit.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Charger DimProduit\extraire Produits et Categories"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="extraire Produits et Categories"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    p.ProductID AS ProductIDSource,
+    p.ProductName AS NomProduit,
+    c.CategoryName AS Categorie
+
+FROM dbo.Products AS p
+
+LEFT JOIN dbo.Categories AS c
+    ON p.CategoryID = c.CategoryID;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Charger DimProduit\extraire Produits et Categories.Connections[OleDbConnection]"
+                  connectionManagerID="{552FED57-D9E4-4979-B651-0346E2A42273}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.NorthwindSource]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Output].Columns[ProductIDSource]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Output].ExternalColumns[ProductIDSource]"
+                      lineageId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Output].Columns[ProductIDSource]"
+                      name="ProductIDSource"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Output].Columns[NomProduit]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Output].ExternalColumns[NomProduit]"
+                      length="40"
+                      lineageId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Output].Columns[NomProduit]"
+                      name="NomProduit"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Output].Columns[Categorie]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Output].ExternalColumns[Categorie]"
+                      length="15"
+                      lineageId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Output].Columns[Categorie]"
+                      name="Categorie"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Output].ExternalColumns[ProductIDSource]"
+                      dataType="i4"
+                      name="ProductIDSource" />
+                    <externalMetadataColumn
+                      refId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Output].ExternalColumns[NomProduit]"
+                      dataType="wstr"
+                      length="40"
+                      name="NomProduit" />
+                    <externalMetadataColumn
+                      refId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Output].ExternalColumns[Categorie]"
+                      dataType="wstr"
+                      length="15"
+                      name="Categorie" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Error Output].Columns[ProductIDSource]"
+                      dataType="i4"
+                      lineageId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Error Output].Columns[ProductIDSource]"
+                      name="ProductIDSource" />
+                    <outputColumn
+                      refId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Error Output].Columns[NomProduit]"
+                      dataType="wstr"
+                      length="40"
+                      lineageId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Error Output].Columns[NomProduit]"
+                      name="NomProduit" />
+                    <outputColumn
+                      refId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Error Output].Columns[Categorie]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Error Output].Columns[Categorie]"
+                      name="Categorie" />
+                    <outputColumn
+                      refId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Charger DimProduit.Paths[OLE DB Source Output]"
+              endId="Package\Charger DimProduit\Charger DimProduit.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Charger DimProduit\extraire Produits et Categories.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="176,42"
+          Id="Package\Charger DimProduit"
+          TopLeft="95,90" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Charger DimProduit">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="227,42"
+          Id="Package\Charger DimProduit\extraire Produits et Categories"
+          TopLeft="144,98" />
+        <NodeLayout
+          Size="176,42"
+          Id="Package\Charger DimProduit\Charger DimProduit"
+          TopLeft="137,217" />
+        <EdgeLayout
+          Id="Package\Charger DimProduit.Paths[OLE DB Source Output]"
+          TopLeft="257.5,140">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-32.5,77"
+              Start="0,0"
+              End="-32.5,69.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,34.5"
+                    Point2="0,38.5"
+                    Point3="-4,38.5" />
+                  <mssgle:LineSegment
+                    End="-28.5,38.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-28.5,38.5"
+                    Point2="-32.5,38.5"
+                    Point3="-32.5,42.5" />
+                  <mssgle:LineSegment
+                    End="-32.5,69.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Charger DimProduit\Charger DimProduit">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Charger DimProduit\extraire Produits et Categories">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
